@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">My Summaries</h2>
+
+{% if summaries %}
+<p class="text-muted">You have {{ summaries|length }} saved summaries.</p>
+
+<div class="list-group">
+    {% for s in summaries %}
+    <div class="list-group-item d-flex align-items-center">
+        <a href="{{ url_for('view_summary', summary_id=s.id) }}"
+           class="d-flex align-items-center text-decoration-none text-reset flex-grow-1">
+            <img src="{{ s.thumbnail_url }}" alt="" style="width: 120px;" class="rounded me-3">
+            <div>
+                <h6 class="mb-1">{{ s.video_title }}</h6>
+                <small class="text-muted">{{ s.created_at }}</small>
+            </div>
+        </a>
+
+        <form method="POST"
+              action="{{ url_for('delete_summary_route', summary_id=s.id) }}"
+              onsubmit="return confirm('Delete this summary? This cannot be undone.');">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    You have no summaries yet.
+    <a href="{{ url_for('summarize') }}">Summarize your first video</a>.
+</div>
+{% endif %}
+{% endblock %}

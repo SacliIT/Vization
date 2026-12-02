@@ -1,0 +1,32 @@
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+.list-group-item-action:hover {
+    background-color: #eef4ff;
+}
+
+.list-group-item img {
+    width: 120px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.footer {
+    color: #6c757d;
+    font-size: 0.9rem;
+}

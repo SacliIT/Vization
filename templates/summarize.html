@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Summarize a YouTube Video</h2>
+
+<form method="POST" id="summarize-form" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="url" class="form-control"
+               placeholder="Paste YouTube link here..." required>
+        <button type="submit" id="summarize-btn" class="btn btn-primary">Summarize</button>
+    </div>
+    <div class="form-text">Summarizing may take a few seconds. Please wait after clicking.</div>
+</form>
+
+{% if video %}
+<div class="card shadow-sm mb-4">
+    <div class="row g-0">
+        <div class="col-md-4">
+            <img src="{{ video.thumbnail }}" class="img-fluid rounded-start" alt="Video thumbnail">
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title">{{ video.title }}</h5>
+                <p class="text-muted mb-0">{{ video.channel }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
