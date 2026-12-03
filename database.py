@@ -77,6 +77,15 @@ def count_user_summaries(user_id):
     conn.close()
     return row["total"]
 
+def count_user_summaries_since(user_id, since):
+    conn = get_db_connection()
+    row = conn.execute(
+        "SELECT COUNT(*) AS total FROM summaries WHERE user_id = ? AND created_at >= ?",
+        (user_id, since),
+    ).fetchone()
+    conn.close()
+    return row["total"]
+
 def get_summary_by_id(summary_id, user_id):
     conn = get_db_connection()
     row = conn.execute(

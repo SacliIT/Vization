@@ -143,6 +143,34 @@ class TestDatabase(unittest.TestCase):
         database.save_summary(user["id"], make_video(2), "text", make_summary())
         self.assertEqual(database.count_user_summaries(user["id"]), 2)
 
+    def test_count_summaries_since_is_date_and_user_scoped(self):
+        juan = self.add_user("juan")
+        maria = self.add_user("maria")
+        older_id = database.save_summary(juan["id"], make_video(1), "text", make_summary())
+        recent_id = database.save_summary(juan["id"], make_video(2), "text", make_summary())
+        maria_id = database.save_summary(maria["id"], make_video(3), "text", make_summary())
+
+        conn = database.get_db_connection()
+        conn.execute(
+            "UPDATE summaries SET created_at = ? WHERE id = ?",
+            ("2025-01-01 11:59:59", older_id),
+        )
+        conn.execute(
+            "UPDATE summaries SET created_at = ? WHERE id = ?",
+            ("2025-01-01 12:00:00", recent_id),
+        )
+        conn.execute(
+            "UPDATE summaries SET created_at = ? WHERE id = ?",
+            ("2025-01-01 12:00:00", maria_id),
+        )
+        conn.commit()
+        conn.close()
+
+        self.assertEqual(
+            database.count_user_summaries_since(juan["id"], "2025-01-01 12:00:00"),
+            1,
+        )
+
     def test_delete_summary(self):
         juan = self.add_user("juan")
         maria = self.add_user("maria")

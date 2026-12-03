@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 from database import (
     init_db, create_user, get_user_by_username,
     save_summary, get_user_summaries, get_summary_by_id,
-    delete_summary, count_user_summaries,
+    delete_summary, count_user_summaries, count_user_summaries_since,
 )
 
 app = Flask(__name__)
@@ -102,8 +102,10 @@ def logout():
 def dashboard():
     user_id = session["user_id"]
     total = count_user_summaries(user_id)
+    last_week = datetime.utcnow() - timedelta(days=7)
+    weekly_total = count_user_summaries_since(user_id, last_week.strftime("%Y-%m-%d %H:%M:%S"))
     recent = get_user_summaries(user_id, limit=5)
-    return render_template("dashboard.html", total=total, recent=recent)
+    return render_template("dashboard.html", total=total, weekly_total=weekly_total, recent=recent)
 
 @app.route("/summarize", methods=["GET", "POST"])
 @login_required
